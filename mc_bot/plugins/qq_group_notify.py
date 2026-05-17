@@ -3,7 +3,6 @@ import json
 from typing import Optional
 
 from nonebot import get_bot, get_driver
-from nonebot.adapters.qq import Bot as QQBot
 from nonebot.drivers import URL, ASGIMixin, HTTPServerSetup, Request, Response
 
 driver = get_driver()
@@ -39,16 +38,11 @@ async def handle_qq_notify(request: Request) -> Response:
         # 4. 验证必要字段
         if not group_openid:
             return Response(400, content="缺少必要字段 'group_openid'")
-
-        # 5. 获取 QQ 适配器的 Bot 实例
         bot = get_bot()
-        if not isinstance(bot, QQBot):
-            return Response(500, content="当前连接的机器人实例不是 QQ 适配器")
-
         # 6. 调用适配器提供的官方方法发送群消息
         #    请查阅 nonebot-adapter-qq 的文档以确认方法名，
         #    可能是 `send_to_group` 或 `send_group_msg`。
-        await bot.send_to_group(group_openid=group_openid, message=message)
+        await bot.send_msg(group_id=group_openid, message=message)
 
         return Response(200, content="群消息已发送")
 
