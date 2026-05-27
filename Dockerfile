@@ -2,6 +2,9 @@ FROM python:3.14 as requirements_stage
 
 WORKDIR /wheel
 
+RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+ENV UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+
 RUN python -m pip install --user uv
 
 COPY ./pyproject.toml \
